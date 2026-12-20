@@ -1,6 +1,6 @@
 # k-stats-outlier
 
-K1658 · 离群值检测 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1658 · 离群值检测 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 基于中位数与绝对中位差（MAD）的稳健离群值检测器，校验阈值正性与最小样本量并标记异常点数。
 
@@ -11,7 +11,7 @@ K1658 · 离群值检测 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import stats_outlier;`：
 
 ```sh
-k add kense-labs/k-stats-outlier --version "^0.1.0"
+k add kense-labs/k-stats-outlier --version "^0.1.1"
 k lock
 k audit
 ```
