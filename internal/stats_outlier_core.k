@@ -1,4 +1,4 @@
-namespace core;
+namespace stats_outlier_core;
 
 import std;
 

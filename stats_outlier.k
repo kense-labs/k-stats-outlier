@@ -2,7 +2,7 @@ namespace stats_outlier;
 
 import std;
 import math;
-import .internal.core;
+import .internal.stats_outlier_core;
 
 struct OutlierResult {
     ok:            bool     = false,
@@ -25,12 +25,12 @@ fn classify(xs: const f64[:], z_thresh: f64) -> OutlierResult {
     }
     var buf: f64[32] = [0.0; 32];
     for i in 0..n { buf[i] = xs[i]; }
-    core::sort_f64(buf[..], n);
-    let med = core::median_sorted(buf[..], n);
+    stats_outlier_core::sort_f64(buf[..], n);
+    let med = stats_outlier_core::median_sorted(buf[..], n);
     var devs: f64[32] = [0.0; 32];
     for i in 0..n { devs[i] = abs(xs[i] - med); }
-    core::sort_f64(devs[..], n);
-    let mad = core::median_sorted(devs[..], n);
+    stats_outlier_core::sort_f64(devs[..], n);
+    let mad = stats_outlier_core::median_sorted(devs[..], n);
     var out = OutlierResult { ok: true, rc: 0, median: med, mad: mad, .. };
     for i in 0..n {
         let d = abs(xs[i] - med);
