@@ -13,12 +13,12 @@ struct OutlierResult {
     flags:         bool[32] = [false; 32],
 }
 
-fn outlier_diagnostic(rc: i64) -> const u8[:] {
+inline fn outlier_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "need 3..32 observations and positive z threshold";
 }
 
-fn classify(xs: const f64[:], z_thresh: f64) -> OutlierResult {
+inline fn classify(xs: const f64[:], z_thresh: f64) -> OutlierResult {
     let n = xs.len;
     if n < 3 || n > 32 || z_thresh <= 0.0 {
         return OutlierResult { ok: false, rc: 1, .. };
